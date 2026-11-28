@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{5A2D93C1-8BE5-46EF-9453-2ED07EAB5CED}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Aetherbound</RootNamespace>
+    <AssemblyName>Aetherbound</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
+    <LangVersion>7.3</LangVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <ApplicationIcon>Assets\Aetherbound.ico</ApplicationIcon>
+    <StartupObject>Aetherbound.Program</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="GameForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GameForm.Designer.cs">
+      <DependentUpon>GameForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GameState.cs" />
+    <Compile Include="World.cs" />
+    <Compile Include="Art.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="GameForm.resx">
+      <DependentUpon>GameForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="App.config" />
+    <None Include="Assets\Aetherbound.ico" />
+    <EmbeddedResource Include="Assets\battleforest.png">
+      <LogicalName>Aetherbound.Assets.battleforest.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\battleruins.png">
+      <LogicalName>Aetherbound.Assets.battleruins.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\chest.png">
+      <LogicalName>Aetherbound.Assets.chest.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\crystal.png">
+      <LogicalName>Aetherbound.Assets.crystal.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\elder.png">
+      <LogicalName>Aetherbound.Assets.elder.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\flower.png">
+      <LogicalName>Aetherbound.Assets.flower.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\forest.png">
+      <LogicalName>Aetherbound.Assets.forest.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\forestpath.png">
+      <LogicalName>Aetherbound.Assets.forestpath.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\foresttree.png">
+      <LogicalName>Aetherbound.Assets.foresttree.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\grass.png">
+      <LogicalName>Aetherbound.Assets.grass.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\guardian.png">
+      <LogicalName>Aetherbound.Assets.guardian.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\healer.png">
+      <LogicalName>Aetherbound.Assets.healer.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\hero.png">
+      <LogicalName>Aetherbound.Assets.hero.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\house.png">
+      <LogicalName>Aetherbound.Assets.house.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\mage.png">
+      <LogicalName>Aetherbound.Assets.mage.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\merchant.png">
+      <LogicalName>Aetherbound.Assets.merchant.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\path.png">
+      <LogicalName>Aetherbound.Assets.path.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\portal.png">
+      <LogicalName>Aetherbound.Assets.portal.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\ruins.png">
+      <LogicalName>Aetherbound.Assets.ruins.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\slime.png">
+      <LogicalName>Aetherbound.Assets.slime.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\stone.png">
+      <LogicalName>Aetherbound.Assets.stone.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\title.png">
+      <LogicalName>Aetherbound.Assets.title.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\tree.png">
+      <LogicalName>Aetherbound.Assets.tree.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\wall.png">
+      <LogicalName>Aetherbound.Assets.wall.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\water.png">
+      <LogicalName>Aetherbound.Assets.water.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\wisp.png">
+      <LogicalName>Aetherbound.Assets.wisp.png</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Assets\wolf.png">
+      <LogicalName>Aetherbound.Assets.wolf.png</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

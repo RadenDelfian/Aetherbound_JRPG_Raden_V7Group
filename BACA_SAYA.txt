@@ -1,0 +1,79 @@
+AETHERBOUND: CAHAYA TERAKHIR
+V7Group | JRPG 2D - Chapter I
+============================================
+
+PROJECT
+C# Windows Forms, .NET Framework 4.8, Visual Studio 2019/2022.
+Semua kode dan 27 aset PNG pixel art berada di dalam project.
+Tidak menggunakan Unity, database, internet atau paket NuGet.
+File .exe tidak disertakan; Visual Studio membangun dari source.
+
+CARA MEMBUKA
+1. Ekstrak seluruh isi ZIP (jangan buka .sln dari dalam ZIP).
+2. Buka Aetherbound_JRPG.sln.
+3. Pastikan Visual Studio memiliki workload .NET desktop development
+   dan .NET Framework 4.8 Developer/Targeting Pack.
+4. Pilih Build > Build Solution (Ctrl+Shift+B).
+5. Tekan F5 atau Ctrl+F5 untuk menjalankan game.
+
+Jika muncul pesan Application Control policy has blocked this file,
+Windows memblokir program hasil build. Ini bukan error sintaks game.
+Periksa Windows Security > App & browser control dan log CodeIntegrity;
+untuk komputer terkelola, hubungi administrator. Jangan menonaktifkan
+kebijakan keamanan hanya untuk menjalankan project ini. Project ini
+tidak dapat menjamin izin eksekusi dari kebijakan Windows setempat.
+
+KONTROL
+WASD / panah : bergerak satu petak
+E / Enter    : interaksi NPC, peti, portal, atau monster
+I            : inventaris (klik tombol Potion/Ether pada karakter)
+F5           : simpan permainan saat eksplorasi
+F9           : muat save terakhir (konfirmasi)
+Esc          : menu jeda / tutup dialog
+Mouse        : klik tombol menu dan pertarungan
+Dalam battle : 1 Serang, 2 Skill, 3 Potion, 4 Bertahan, 5 Ether, 6 Kabur
+Raka: skill Tebasan (5 MP), Lyra: Api Aether (6 MP).
+Monster menyerang setelah seluruh anggota party yang masih hidup beraksi.
+Kabur tidak tersedia saat melawan boss.
+
+ALUR BERMAIN
+1. Mulai petualangan baru. Dari titik awal, berjalan ke kanan dan ke atas
+   menuju Tetua Ardan yang memiliki ikon ! di atas kepalanya. Tekan E.
+2. Gunakan portal di sisi timur desa untuk masuk Hutan Bisik.
+3. Kalahkan minimal 3 dari 4 monster hutan. Cari peti di utara hutan.
+4. Kembali ke desa jika HP/MP menipis. Nara memulihkan secara gratis;
+   Mira menjual Potion seharga 12 gold dan Ether 15 gold.
+5. Masuki portal timur hutan menuju Reruntuhan Bulan setelah syarat terpenuhi.
+6. Kalahkan Aether Guardian dan selamatkan kristal. Kamu dapat terus
+   menjelajahi map setelah menyelesaikan misi utama.
+Jika seluruh party tumbang, party kembali ke desa dengan HP/MP penuh,
+namun kehilangan separuh gold. Musuh yang sudah dikalahkan tetap hilang.
+
+SAVE / LOAD
+Save otomatis setelah menerima misi, pindah map, kemenangan, peti,
+penyembuhan, dan perubahan inventaris di luar battle. Save manual F5.
+Save tidak dibuat saat pertarungan sedang berlangsung. Jika menutup game
+saat battle, lanjutkan dari penyimpanan sebelumnya.
+Lokasi: %LOCALAPPDATA%\V7Group\Aetherbound\save.xml
+New Game meminta konfirmasi sebelum menimpa save.
+
+EDIT / PENGEMBANGAN
+Program.cs              : titik masuk game
+GameForm.cs             : render UI, kontrol, battle, interaksi, menu
+GameForm.Designer.cs    : konfigurasi dasar jendela Windows Forms
+GameState.cs            : statistik, level/XP, inventaris, save/load XML
+World.cs                : konfigurasi 3 map, NPC, monster, portal
+Art.cs                  : pemuatan dan rendering aset PNG embedded
+Assets/                 : sprite, tile, background, ikon (bisa diedit)
+
+Tampilan game digambar melalui GDI+ (OnPaint) dalam GameForm.cs agar bisa
+menampilkan peta dan animasi pixel art. Windows Forms Designer hanya
+mengatur jendela dasarnya, bukan seluruh layout gameplay. Ubah posisi UI
+di DrawTitle, DrawWorld, DrawBattle, DrawOverlay; ubah map dan monster di
+World.cs. Untuk mengganti sprite, edit PNG dengan nama yang sama lalu build.
+
+STATUS PENGUJIAN
+Project prototipe permainan satu chapter. Struktur solution/project,
+referensi file, aset, dan keterjangkauan jalur peta diperiksa statis.
+Kompilasi dan pengujian runtime Windows Forms belum dilakukan karena
+lingkungan pembuatan bukan Windows dan tidak tersedia compiler C#.
